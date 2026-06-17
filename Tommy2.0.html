@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<h1>I AM Tommy</h1>
+<h2>I LIKE SOCCER AND STUFF.</h2>
+<h2>I LIKE ROBOTICS AND STUFF.</h2>
+<h3>I LIKE YOUTUBE AND POKI AND NITROTYPE AND CRAZYGAMES</h3>
+<a href="/about">
+    MORE ABOUT ME
+</a>
+<br>
+<a href="https://www.youtube.com/">
+    GO TO YOUTUBE
+</a>
+<br>
+<a href="https://poki.com/?msockid=15c7cb6a788a6fd416b6dc1079d16e6c">
+    GO TO POKI
+</a>
+<br>
+<a href="https://www.nitrotype.com/">
+    GO TO NITROTYPE
+</a>
+<br>
+<a href="https://www.crazygames.com/">
+    GO TO CRAZYGAMES
+</a>
+<br>
+<img 
+    src="https://buysoccercardsonline.com/cdn/shop/files/aston-villa-brxlz-ball.jpg?v=1750178235"
+    width="300">
+<img
+    src="https://iconsportsshop.com/cdn/shop/files/FCB98BL-WN5-3_800x.jpg?v=1776718840"
+    width="300">
+<br>
+<head>
+    <meta charset="UTF-8">
+    <title>Click and Like Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            display: inline-block;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ff0000;
+            border-radius: 8px;
+        }
+        button {
+            background-color: #ff0000;
+            color:#ffffff;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: 1px solid #cc0101;
+        }
+        .like-btn {
+            background-color: #3026ed;
+            color: rgb(255, 255, 255);
+            border: none;
+        }
+        p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Click Counter Section -->
+    <div class="container">
+        <button id="clickBtn">Subscribe</button>
+        <p>Subscribes: <span id="clickCount">0</span></p>
+    </div>
+
+    <!-- Like Counter Section -->
+    <div class="container">
+        <button id="likeBtn" class="like-btn">Like</button>
+        <p>Likes: <span id="likeCount">0</span></p>
+    </div>
+
+    <script>
+        // --- Click Counter Logic ---
+        let clickCount = 0;
+        const clickBtn = document.getElementById('clickBtn');
+        const clickDisplay = document.getElementById('clickCount');
+
+        clickBtn.addEventListener('click', function() {
+            clickCount++;
+            clickDisplay.textContent = clickCount;
+        });
+
+        // --- Like Counter Logic ---
+        let likeCount = 0;
+        const likeBtn = document.getElementById('likeBtn');
+        const likeDisplay = document.getElementById('likeCount');
+
+        likeBtn.addEventListener('click', function() {
+            likeCount++;
+            likeDisplay.textContent = likeCount;
+        });
+    </script>
+
+</body>
+<p>Pls Pls like and subscribe or I will k*ll you.</p>
+<p>Ps. give me 10,000,000 dollars or I will k*ll you bub.</p>
+<head>
+    <meta charset="UTF-8">
+    <title>Yes/No Counter</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .counter-box { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>Do you wish to die?</h2>
+    
+    <form id="ynForm">
+        <label>
+            <input type="radio" name="answer" value="Yes" required> Yes
+        </label>
+        <br>
+        <label>
+            <input type="radio" name="answer" value="No"> No
+        </label>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <div class="counter-box">
+        Total Yes: <span id="yesCount">0</span><br>
+        Total No: <span id="noCount">0</span>
+    </div>
+
+    <script>
+        // 1. Initialize counts from localStorage or default to 0
+        let yesTotal = parseInt(localStorage.getItem('yesCount')) || 0;
+        let noTotal = parseInt(localStorage.getItem('noCount')) || 0;
+
+        // 2. Display the initial counts on the page
+        document.getElementById('yesCount').textContent = yesTotal;
+        document.getElementById('noCount').textContent = noTotal;
+
+        // 3. Listen for form submission
+        document.getElementById('ynForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the page from refreshing
+
+            // Get which radio button was selected
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked').value;
+
+            // 4. Update the counts and save to localStorage
+            if (selectedAnswer === 'Yes') {
+                yesTotal++;
+                localStorage.setItem('yesCount', yesTotal);
+                document.getElementById('yesCount').textContent = yesTotal;
+            } else if (selectedAnswer === 'No') {
+                noTotal++;
+                localStorage.setItem('noCount', noTotal);
+                document.getElementById('noCount').textContent = noTotal;
+            }
+
+            // Reset the form after submission
+            document.getElementById('ynForm').reset();
+        });
+    </script>
+    <h2>Ask me a question</h2>
+    <form action="/ask">
+        <input name="question" placholder="ask a question">
+        <button>ask</button>
+    </form>
+</body>
+</html>
